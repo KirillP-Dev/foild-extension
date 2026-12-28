@@ -51,7 +51,7 @@ test("logos of Wizards and its events are loaded, other symbols come along", () 
   const embossed = card({ set: "rex", promo_types: ["embossed"] });
   assert.match(embossed.logo.url, /keyrune.*rex\.svg$/);
   const guild = card({ watermark: "izzet" });
-  assert.ok(!guild.logo && guild.watermarkFile === "watermarks/izzet_2015.png");
+  assert.ok(!guild.logo && guild.watermarkFile === "watermarks/izzet_2015.webp");
 });
 
 test("light artwork shows more foil than dark artwork, and the black border none", () => {

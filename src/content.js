@@ -1,13 +1,14 @@
 // Replaces the picture on Scryfall's card pages with a card that tilts under the mouse and shows its foil.
 
 const asset = (path) => chrome.runtime.getURL("assets/" + path);
+const buildMana = false;
 
 function readPicture(img) {
   const parts = /\/(front|back)\/\w\/\w\/([0-9a-f-]{36})\./.exec(img.src);
   return parts && { id: parts[2], back: parts[1] === "back" };
 }
 
-/** Waits until the browser has read the part of the page that this needs, which is well before the page is complete. */
+/** Waits until the browser has read the part of the page that this needs. */
 function cardPage() {
   return new Promise((done) => {
     const look = () => {
@@ -44,7 +45,7 @@ function treatmentsOnPage(details) {
   return foild.treatmentsOf(json);
 }
 
-/** A button that steps through the ways the card is sold. It is only on the page for printings that come in more than one. */
+/** A button that steps through the ways the card is sold, for printings that come in more than one. */
 class Switch {
   constructor(actions, treatments) {
     this.actions = actions;
@@ -105,4 +106,4 @@ async function showFoils(pictures, button) {
   button.onChange();
 }
 
-start().catch((error) => console.warn("Foild:", error));
+attempt("no foil", start());
